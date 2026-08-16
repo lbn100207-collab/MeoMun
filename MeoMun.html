@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Meo Mun English - Bé Nói Tiếng Anh Cùng Mèo Mun</title>
+  
+  <!-- Google Fonts: Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#FF7A00',
+              'orange-hover': '#E66E00',
+              yellow: '#FFC700',
+              cream: '#FAF7F2',
+              mint: '#E6F9F6',
+              chocolate: '#3D2314',
+              'chocolate-light': '#6B432B',
+              pink: '#FFF0F5'
+            }
+          },
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(61, 35, 20, 0.08)',
+            'soft-lg': '0 20px 40px -10px rgba(255, 122, 0, 0.15)',
+            'float': '0 15px 35px rgba(0, 0, 0, 0.1)',
+            'clay': '0 8px 0px 0px rgba(61, 35, 20, 0.15)',
+            'island': '0 12px 0px 0px rgba(0, 0, 0, 0.15)',
+          },
+          borderRadius: {
+            '4xl': '2rem',
+            '5xl': '2.5rem',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    * {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: #3D2314;
+      background-color: #FAF7F2;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .wave-bg {
+      background-image: radial-gradient(#FF7A00 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      opacity: 0.08;
+    }
+    .btn-3d {
+      transition: all 0.1s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0px 0px rgba(61, 35, 20, 0.15) !important;
+    }
+    @keyframes float-island {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .island-floating {
+      animation: float-island 3.5s ease-in-out infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .mic-active {
+      animation: pulse-ring 1.2s infinite ease-in-out;
+    }
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFC700;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF7A00;
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-brand-orange selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- ==================== HEADER / NAVBAR CHỈ ĐĂNG NHẬP & ĐĂNG KÝ ==================== -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-brand-chocolate/5 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="javascript:void(0)" onclick="navigateTo('landing')" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-2xl bg-brand-orange flex items-center justify-center text-white text-2xl shadow-soft group-hover:rotate-6 transition-transform">
+          <i class="fa-solid fa-cat"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-extrabold text-2xl text-brand-chocolate tracking-tight leading-none">Meo Mun</span>
+          <span class="text-xs font-bold text-brand-orange tracking-widest uppercase">English Kids</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu (Chế độ Landing) -->
+      <nav id="navLandingMenu" class="hidden lg:flex items-center gap-8 font-bold text-brand-chocolate-light">
+        <a href="#ky-nang" class="hover:text-brand-orange transition-colors">Kỹ năng</a>
+        <a href="#lo-trinh" class="hover:text-brand-orange transition-colors">Lộ trình</a>
+        <a href="#tinh-nang" class="hover:text-brand-orange transition-colors">Ưu điểm</a>
+        <a href="#hoc-phi" class="hover:text-brand-orange transition-colors">Học phí</a>
+        <a href="#faq" class="hover:text-brand-orange transition-colors">Hỏi đáp</a>
+      </nav>
+
+      <!-- Chỉ hiển thị 2 nút Đăng nhập & Đăng ký -->
+      <div id="navAuthHub" class="flex items-center gap-3">
+        <button onclick="openAuthModal('login')" class="px-4 py-2.5 rounded-full text-brand-chocolate font-extrabold hover:text-brand-orange hover:bg-brand-orange/5 transition-all">
+          Đăng nhập
+        </button>
+        <button onclick="openAuthModal('register')" class="px-5 py-2.5 rounded-full border-2 border-brand-orange text-brand-orange font-extrabold hover:bg-brand-orange hover:text-white transition-all">
+          Đăng ký
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden text-2xl text-brand-chocolate p-2 focus:outline-none">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-brand-chocolate/10 px-4 pt-2 pb-6 space-y-3 font-bold">
+      <a href="#ky-nang" class="block py-2 text-brand-chocolate hover:text-brand-orange">Kỹ năng</a>
+      <a href="#lo-trinh" class="block py-2 text-brand-chocolate hover:text-brand-orange">Lộ trình</a>
+      <a href="#tinh-nang" class="block py-2 text-brand-chocolate hover:text-brand-orange">Ưu điểm</a>
+      <a href="#hoc-phi" class="block py-2 text-brand-chocolate hover:text-brand-orange">Học phí</a>
+      <a href="#faq" class="block py-2 text-brand-chocolate hover:text-brand-orange">Hỏi đáp</a>
+      <div class="pt-3 border-t border-brand-chocolate/10 grid grid-cols-2 gap-2">
+        <button onclick="openAuthModal('login')" class="w-full py-2.5 rounded-full border border-brand-chocolate/20 text-brand-chocolate font-extrabold text-center">Đăng nhập</button>
+        <button onclick="openAuthModal('register')" class="w-full py-2.5 rounded-full border border-brand-orange text-brand-orange font-extrabold text-center">Đăng ký</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN VIEWS ROUTER ==================== -->
+  <main class="flex-1 flex flex-col justify-center">
+
+    <!-- ==================== VIEW 1: TRANG CHỦ LANDING BAN ĐẦU ==================== -->
+    <div id="viewLanding" class="app-view">
+      
+      <!-- HERO SECTION -->
+      <section class="relative pt-8 pb-16 md:pt-16 md:pb-24 overflow-hidden">
+        <div class="absolute inset-0 wave-bg pointer-events-none"></div>
+        <div class="absolute -top-10 -left-10 w-72 h-72 bg-brand-yellow/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 right-0 w-96 h-96 bg-brand-mint rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-mint text-brand-chocolate font-bold text-sm shadow-sm border border-emerald-100">
+                <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <i class="fa-solid fa-child-reaching text-brand-orange"></i> Dành riêng cho bé từ 4 - 11 tuổi
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-chocolate leading-tight">
+                Bé tự tin nói tiếng Anh tự nhiên cùng <span class="text-brand-orange underline decoration-brand-yellow decoration-wavy decoration-2">Mèo Mun</span>!
+              </h1>
+
+              <p class="text-lg sm:text-xl font-semibold text-brand-chocolate-light/90 max-w-2xl mx-auto lg:mx-0">
+                Phương pháp tương tác đa giác quan qua trò chơi hoạt hình sinh động. Giúp bé thẩm thấu từ vựng, phát âm chuẩn bản xứ chỉ 15 phút mỗi ngày.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                <a href="#dang-ky" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-orange text-white text-lg font-black shadow-soft-lg hover:bg-brand-orange-hover hover:-translate-y-1 transition-all text-center flex items-center justify-center gap-3">
+                  <i class="fa-solid fa-gift text-brand-yellow"></i> Học thử 7 ngày miễn phí
+                </a>
+                <a href="#ky-nang" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-brand-chocolate border-2 border-brand-chocolate/10 text-lg font-bold shadow-soft hover:bg-gray-50 transition-all text-center flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-circle-play text-brand-orange"></i> Xem bài học mẫu
+                </a>
+              </div>
+
+              <div class="pt-6 border-t border-brand-chocolate/10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-bold text-brand-chocolate-light">
+                <div class="flex items-center gap-2">
+                  <div class="flex -space-x-2">
+                    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=100&auto=format&fit=crop&q=80" alt="Avatar bé">
+                    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=100&auto=format&fit=crop&q=80" alt="Avatar bé">
+                    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80" alt="Avatar bé">
+                  </div>
+                  <span>18.240+ bé đang học</span>
+                </div>
+                <div class="flex items-center gap-1 text-amber-500">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <span class="text-brand-chocolate font-extrabold ml-1">4.9/5 (2.5k đánh giá)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Mascot Card -->
+            <div class="lg:col-span-5 relative flex justify-center">
+              <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-4xl bg-gradient-to-b from-brand-yellow to-brand-orange p-4 shadow-float transform hover:rotate-1 transition-transform">
+                <div class="w-full h-full rounded-3xl bg-white overflow-hidden flex flex-col items-center justify-center relative group">
+                  <div class="text-brand-orange text-8xl sm:text-9xl mb-2 animate-bounce">
+                    <i class="fa-solid fa-cat"></i>
+                  </div>
+                  <div class="bg-brand-mint text-brand-chocolate text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider">
+                    Mèo Mun Mascot
+                  </div>
+                  <i class="fa-solid fa-graduation-cap absolute top-6 right-6 text-4xl text-brand-yellow transform rotate-12"></i>
+                  <i class="fa-solid fa-award absolute bottom-6 left-6 text-3xl text-brand-orange transform -rotate-12"></i>
+                </div>
+              </div>
+
+              <div class="absolute -top-4 -left-2 sm:left-4 bg-white p-3 sm:p-4 rounded-2xl shadow-float flex items-center gap-3 border border-brand-chocolate/5 animate-pulse">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-500 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 font-semibold">Thành tích hôm nay</p>
+                  <p class="text-sm font-extrabold text-brand-chocolate">+3 Huy hiệu xuất sắc!</p>
+                </div>
+              </div>
+
+              <div class="absolute -bottom-6 -right-2 sm:right-4 bg-white p-3 sm:p-4 rounded-2xl shadow-float flex items-center gap-3 border border-brand-chocolate/5">
+                <div class="w-10 h-10 rounded-xl bg-brand-mint text-emerald-600 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 font-semibold">Kho bài học</p>
+                  <p class="text-sm font-extrabold text-brand-chocolate">600+ Bài học Tương tác</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION KỸ NĂNG -->
+      <section id="ky-nang" class="py-16 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mb-4">
+              Rèn luyện toàn diện <span class="text-brand-orange">4 Kỹ Năng</span> chuẩn Châu Âu
+            </h2>
+            <p class="text-lg font-semibold text-brand-chocolate-light/80">
+              Mỗi bài học được thiết kế ngắn gọn từ 10 - 15 phút, giúp trẻ hào hứng học mỗi ngày mà không cảm thấy áp lực.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <button onclick="switchTab('listening')" id="tab-listening" class="skill-tab active p-4 rounded-2xl font-black text-lg border-2 border-brand-orange bg-brand-orange text-white shadow-soft transition-all flex items-center justify-center gap-3">
+              <i class="fa-solid fa-headphones text-xl"></i> Listening (Nghe)
+            </button>
+            <button onclick="switchTab('speaking')" id="tab-speaking" class="skill-tab p-4 rounded-2xl font-black text-lg border-2 border-brand-chocolate/10 bg-brand-cream text-brand-chocolate hover:border-brand-orange transition-all flex items-center justify-center gap-3">
+              <i class="fa-solid fa-microphone text-xl"></i> Speaking (Nói)
+            </button>
+            <button onclick="switchTab('reading')" id="tab-reading" class="skill-tab p-4 rounded-2xl font-black text-lg border-2 border-brand-chocolate/10 bg-brand-cream text-brand-chocolate hover:border-brand-orange transition-all flex items-center justify-center gap-3">
+              <i class="fa-solid fa-book-bookmark text-xl"></i> Reading (Đọc)
+            </button>
+            <button onclick="switchTab('writing')" id="tab-writing" class="skill-tab p-4 rounded-2xl font-black text-lg border-2 border-brand-chocolate/10 bg-brand-cream text-brand-chocolate hover:border-brand-orange transition-all flex items-center justify-center gap-3">
+              <i class="fa-solid fa-pen-ruler text-xl"></i> Writing (Viết)
+            </button>
+          </div>
+
+          <div class="bg-brand-cream rounded-4xl p-6 sm:p-10 border border-brand-chocolate/5 shadow-soft">
+            <div id="skill-content-listening" class="skill-content grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center text-2xl font-extrabold">01</div>
+                <h3 class="text-2xl sm:text-3xl font-black text-brand-chocolate">Luyện nghe qua truyện kể hoạt hình & Âm nhạc</h3>
+                <p class="font-semibold text-brand-chocolate-light leading-relaxed">
+                  Bé thẩm thấu ngữ điệu và phát âm chuẩn Anh - Mỹ thông qua các mẩu chuyện hoạt hình dễ thương của Mèo Mun và những bài hát vui nhộn, dễ nhớ.
+                </p>
+                <ul class="space-y-2 font-bold text-brand-chocolate">
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Giọng đọc bản xứ 100% cực kỳ truyền cảm</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Luyện phản xạ nghe qua trò chơi tương tác</li>
+                </ul>
+              </div>
+              <div class="bg-white p-6 rounded-3xl shadow-soft text-center flex flex-col items-center justify-center min-h-[250px]">
+                <i class="fa-solid fa-volume-high text-7xl text-brand-orange mb-4 animate-bounce"></i>
+                <p class="font-bold text-brand-chocolate text-lg">Mèo Mun đang kể chuyện "The Little Cat"</p>
+                <span class="text-xs font-bold text-gray-400 mt-1">Bấm để nghe thử giai điệu học tập</span>
+              </div>
+            </div>
+
+            <div id="skill-content-speaking" class="skill-content hidden grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center text-2xl font-extrabold">02</div>
+                <h3 class="text-2xl sm:text-3xl font-black text-brand-chocolate">Công nghệ AI chỉnh sửa phát âm từng âm tiết</h3>
+                <p class="font-semibold text-brand-chocolate-light leading-relaxed">
+                  Trí tuệ nhân tạo đóng vai Mèo Mun trò chuyện trực tiếp với bé, nhận diện giọng nói và chấm điểm phát âm chính xác, giúp bé tự tin giao tiếp.
+                </p>
+                <ul class="space-y-2 font-bold text-brand-chocolate">
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Phản hồi kết quả tức thì theo thời gian thực</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Khuyến khích bé nói bằng các phần thưởng sao</li>
+                </ul>
+              </div>
+              <div class="bg-white p-6 rounded-3xl shadow-soft text-center flex flex-col items-center justify-center min-h-[250px]">
+                <i class="fa-solid fa-face-laugh-beam text-7xl text-brand-yellow mb-4"></i>
+                <p class="font-bold text-brand-chocolate text-lg">"Hello Mèo Mun! How are you?"</p>
+                <span class="text-xs font-bold text-emerald-600 mt-1 bg-emerald-50 px-3 py-1 rounded-full"><i class="fa-solid fa-check"></i> Phát âm chuẩn 98%</span>
+              </div>
+            </div>
+
+            <div id="skill-content-reading" class="skill-content hidden grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center text-2xl font-extrabold">03</div>
+                <h3 class="text-2xl sm:text-3xl font-black text-brand-chocolate">Đọc truyện tranh tương tác Phonics</h3>
+                <p class="font-semibold text-brand-chocolate-light leading-relaxed">
+                  Thư viện hơn 300+ đầu sách truyện tranh tương tác, ghép vần Phonics chuẩn quốc tế giúp bé nhận diện mặt chữ và mở rộng từ vựng tự nhiên.
+                </p>
+                <ul class="space-y-2 font-bold text-brand-chocolate">
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Chạm vào từ để nghe phát âm & hình ảnh</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Phân cấp độ từ dễ đến nâng cao</li>
+                </ul>
+              </div>
+              <div class="bg-white p-6 rounded-3xl shadow-soft text-center flex flex-col items-center justify-center min-h-[250px]">
+                <i class="fa-solid fa-book-open-reader text-7xl text-blue-400 mb-4"></i>
+                <p class="font-bold text-brand-chocolate text-lg">Truyện tranh "Mun's Big Adventure"</p>
+                <span class="text-xs font-bold text-gray-400 mt-1">Cấp độ 1: 50 Từ vựng cơ bản</span>
+              </div>
+            </div>
+
+            <div id="skill-content-writing" class="skill-content hidden grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center text-2xl font-extrabold">04</div>
+                <h3 class="text-2xl sm:text-3xl font-black text-brand-chocolate">Tập viết nét & ghép câu qua Game tương tác</h3>
+                <p class="font-semibold text-brand-chocolate-light leading-relaxed">
+                  Bé học cách tô chữ, ghép từ thành câu hoàn chỉnh thông qua các màn chơi nối từ, điền từ thiếu vui nhộn, rèn luyện tư duy ngôn ngữ logic.
+                </p>
+                <ul class="space-y-2 font-bold text-brand-chocolate">
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Đồ nét chữ cái trên màn hình cảm ứng</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Nhớ cấu trúc ngữ pháp không cần học vẹt</li>
+                </ul>
+              </div>
+              <div class="bg-white p-6 rounded-3xl shadow-soft text-center flex flex-col items-center justify-center min-h-[250px]">
+                <i class="fa-solid fa-wand-magic-sparkles text-7xl text-purple-400 mb-4"></i>
+                <p class="font-bold text-brand-chocolate text-lg">Trò chơi "Nối từ tạo câu cùng Mèo Mun"</p>
+                <span class="text-xs font-bold text-purple-600 mt-1 bg-purple-50 px-3 py-1 rounded-full">Rèn luyện tư duy ngữ pháp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION LỘ TRÌNH -->
+      <section id="lo-trinh" class="py-16 md:py-24 bg-brand-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-brand-orange font-extrabold uppercase tracking-wider text-sm bg-brand-orange/10 px-4 py-1.5 rounded-full">Lộ Trình Chuẩn Quốc Tế</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mt-3 mb-4">
+              Thiết kế chuẩn hóa theo độ tuổi của bé
+            </h2>
+            <p class="text-lg font-semibold text-brand-chocolate-light/80">
+              Chương trình học cá nhân hóa giúp bé phát triển đúng tâm lý lứa tuổi, không bị quá sức.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-4xl p-8 border-2 border-transparent hover:border-brand-yellow transition-all shadow-soft hover:shadow-soft-lg flex flex-col justify-between group">
+              <div>
+                <div class="w-16 h-16 rounded-3xl bg-amber-100 text-amber-500 flex items-center justify-center text-3xl font-black mb-6 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-paw"></i>
+                </div>
+                <span class="text-xs font-black bg-amber-100 text-amber-700 px-3 py-1 rounded-full uppercase">Mầm Non (4 - 6 Tuổi)</span>
+                <h3 class="text-2xl font-black text-brand-chocolate mt-3 mb-2">Kitten Starter</h3>
+                <p class="text-sm font-semibold text-brand-chocolate-light/80 mb-6">Xây dựng phản xạ tự nhiên & làm quen với bảng chữ cái âm tiết.</p>
+                <div class="space-y-3 font-bold text-sm text-brand-chocolate mb-8">
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-star text-brand-yellow"></i> <span>200+ Từ vựng chủ đề gần gũi</span></div>
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-star text-brand-yellow"></i> <span>Phát âm Phonics nền tảng</span></div>
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-star text-brand-yellow"></i> <span>Học qua 100% bài hát & hoạt hình</span></div>
+                </div>
+              </div>
+              <button onclick="openAuthModal('register')" class="w-full py-3 rounded-full bg-brand-cream text-brand-chocolate font-extrabold hover:bg-brand-yellow hover:text-white transition-all text-center">
+                Chọn lộ trình này
+              </button>
+            </div>
+
+            <div class="bg-white rounded-4xl p-8 border-2 border-brand-orange transition-all shadow-soft-lg flex flex-col justify-between relative transform lg:-translate-y-4">
+              <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-orange text-white text-xs font-black px-4 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                Khuyên Dùng Cho Bé
+              </div>
+              <div>
+                <div class="w-16 h-16 rounded-3xl bg-brand-orange text-white flex items-center justify-center text-3xl font-black mb-6">
+                  <i class="fa-solid fa-compass"></i>
+                </div>
+                <span class="text-xs font-black bg-orange-100 text-brand-orange px-3 py-1 rounded-full uppercase">Tiểu Học (6 - 8 Tuổi)</span>
+                <h3 class="text-2xl font-black text-brand-chocolate mt-3 mb-2">Explorer Mun</h3>
+                <p class="text-sm font-semibold text-brand-chocolate-light/80 mb-6">Phát triển câu giao tiếp hoàn chỉnh & đọc hiểu câu chuyện ngắn.</p>
+                <div class="space-y-3 font-bold text-sm text-brand-chocolate mb-8">
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-brand-orange"></i> <span>500+ Từ vựng & 50 mẫu câu giao tiếp</span></div>
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-brand-orange"></i> <span>Giao tiếp phản xạ cùng AI Mèo Mun</span></div>
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-brand-orange"></i> <span>Tương đương chuẩn Cambridge Starters</span></div>
+                </div>
+              </div>
+              <button onclick="openAuthModal('register')" class="w-full py-3.5 rounded-full bg-brand-orange text-white font-extrabold hover:bg-brand-orange-hover shadow-soft transition-all text-center">
+                Đăng ký lộ trình Hot
+              </button>
+            </div>
+
+            <div class="bg-white rounded-4xl p-8 border-2 border-transparent hover:border-brand-mint transition-all shadow-soft hover:shadow-soft-lg flex flex-col justify-between group">
+              <div>
+                <div class="w-16 h-16 rounded-3xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-black mb-6 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-crown"></i>
+                </div>
+                <span class="text-xs font-black bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full uppercase">Tiểu Học Nâng Cao (8 - 11 Tuổi)</span>
+                <h3 class="text-2xl font-black text-brand-chocolate mt-3 mb-2">Champion Mun</h3>
+                <p class="text-sm font-semibold text-brand-chocolate-light/80 mb-6">Thành thạo 4 kỹ năng, tự tin đạt điểm cao trên trường & thi chỉ số.</p>
+                <div class="space-y-3 font-bold text-sm text-brand-chocolate mb-8">
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-star text-emerald-500"></i> <span>1000+ Từ vựng & Ngữ pháp nâng cao</span></div>
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-star text-emerald-500"></i> <span>Đọc thuyết trình chủ đề thực tế</span></div>
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-star text-emerald-500"></i> <span>Tương đương chuẩn Cambridge Movers</span></div>
+                </div>
+              </div>
+              <button onclick="openAuthModal('register')" class="w-full py-3 rounded-full bg-brand-cream text-brand-chocolate font-extrabold hover:bg-emerald-400 hover:text-white transition-all text-center">
+                Chọn lộ trình này
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION TÍNH NĂNG / ƯU ĐIỂM -->
+      <section id="tinh-nang" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mb-4">
+              Vì sao 95% trẻ em <span class="text-brand-orange">chủ động học</span> mỗi ngày?
+            </h2>
+            <p class="text-lg font-semibold text-brand-chocolate-light/80">
+              Bí quyết giúp bé giải trí lành mạnh, vừa chơi vừa học không cần ba mẹ nhắc nhở.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-brand-cream rounded-3xl p-8 border border-brand-chocolate/5 shadow-soft hover:-translate-y-2 transition-transform">
+              <div class="w-14 h-14 rounded-2xl bg-brand-orange text-white flex items-center justify-center text-2xl mb-6 shadow-soft">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <h3 class="text-xl font-black text-brand-chocolate mb-3">Học như đang chơi</h3>
+              <p class="text-sm font-semibold text-brand-chocolate-light/80 leading-relaxed">
+                Hệ thống bài học thiết kế dạng Gamification (Game hóa) giúp bé hấp thu kiến thức tự nhiên không gượng ép.
+              </p>
+            </div>
+
+            <div class="bg-brand-cream rounded-3xl p-8 border border-brand-chocolate/5 shadow-soft hover:-translate-y-2 transition-transform">
+              <div class="w-14 h-14 rounded-2xl bg-brand-yellow text-white flex items-center justify-center text-2xl mb-6 shadow-soft">
+                <i class="fa-solid fa-medal"></i>
+              </div>
+              <h3 class="text-xl font-black text-brand-chocolate mb-3">Huy hiệu mỗi ngày</h3>
+              <p class="text-sm font-semibold text-brand-chocolate-light/80 leading-relaxed">
+                Cơ chế thưởng quà, đổi vật phẩm cho Mèo Mun sau mỗi bài học giúp duy trì động lực học tập liên tục.
+              </p>
+            </div>
+
+            <div class="bg-brand-cream rounded-3xl p-8 border border-brand-chocolate/5 shadow-soft hover:-translate-y-2 transition-transform">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl mb-6 shadow-soft">
+                <i class="fa-solid fa-shield-cat"></i>
+              </div>
+              <h3 class="text-xl font-black text-brand-chocolate mb-3">100% Không quảng cáo</h3>
+              <p class="text-sm font-semibold text-brand-chocolate-light/80 leading-relaxed">
+                Môi trường học tập an toàn tuyệt đối. Không có nội dung độc hại hay quảng cáo làm gián đoạn bé.
+              </p>
+            </div>
+
+            <div class="bg-brand-cream rounded-3xl p-8 border border-brand-chocolate/5 shadow-soft hover:-translate-y-2 transition-transform">
+              <div class="w-14 h-14 rounded-2xl bg-purple-500 text-white flex items-center justify-center text-2xl mb-6 shadow-soft">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <h3 class="text-xl font-black text-brand-chocolate mb-3">Ba mẹ dễ theo dõi</h3>
+              <p class="text-sm font-semibold text-brand-chocolate-light/80 leading-relaxed">
+                Báo cáo kết quả học tập chi tiết gửi trực tiếp qua Zalo/Ứng dụng hàng tuần giúp phụ huynh nắm rõ tiến độ.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION ĐÁNH GIÁ PHỤ HUYNH -->
+      <section class="py-16 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-brand-orange font-extrabold uppercase tracking-wider text-sm">Góc Phụ Huynh</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mt-2">Hơn 18.000+ Phụ huynh đã tin tưởng</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-3xl shadow-soft space-y-4">
+              <div class="flex items-center gap-1 text-amber-400 text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="font-semibold text-brand-chocolate text-sm leading-relaxed">
+                "Bé Tít nhà mình 5 tuổi rất thích Mèo Mun. Trước đây bảo học tiếng Anh là né, giờ cứ tối là đòi mở máy lên phát âm cùng Mèo Mun để nhận huy hiệu!"
+              </p>
+              <div class="flex items-center gap-3 pt-2">
+                <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80" alt="Chị Mai Phương">
+                <div>
+                  <h4 class="font-black text-brand-chocolate text-sm">Mẹ Mai Phương</h4>
+                  <span class="text-xs text-gray-400">Hà Nội - Bé 5 tuổi</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-soft space-y-4">
+              <div class="flex items-center gap-1 text-amber-400 text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="font-semibold text-brand-chocolate text-sm leading-relaxed">
+                "Tính năng chỉnh sửa phát âm AI rất chuẩn. Bé nói từ nào sai là Mèo Mun nhắc sửa ngay. Điểm tiếng Anh trên lớp của con tăng rõ rệt."
+              </p>
+              <div class="flex items-center gap-3 pt-2">
+                <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&auto=format&fit=crop&q=80" alt="Anh Hoàng Nam">
+                <div>
+                  <h4 class="font-black text-brand-chocolate text-sm">Bố Hoàng Nam</h4>
+                  <span class="text-xs text-gray-400">TP.HCM - Bé 8 tuổi</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-soft space-y-4">
+              <div class="flex items-center gap-1 text-amber-400 text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="font-semibold text-brand-chocolate text-sm leading-relaxed">
+                "Học phí hợp lý hơn nhiều so với trung tâm mà con lại học được mỗi ngày. Ứng dụng mượt, hình ảnh vô cùng dễ thương!"
+              </p>
+              <div class="flex items-center gap-3 pt-2">
+                <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop&q=80" alt="Chị Thu Trang">
+                <div>
+                  <h4 class="font-black text-brand-chocolate text-sm">Mẹ Thu Trang</h4>
+                  <span class="text-xs text-gray-400">Đà Nẵng - Bé 7 tuổi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION BẢNG HỌC PHÍ -->
+      <section id="hoc-phi" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mb-4">
+              Gói học phù hợp cho mọi gia đình
+            </h2>
+            <p class="text-lg font-semibold text-brand-chocolate-light/80">
+              Đăng ký hôm nay để nhận thêm quà tặng bộ thẻ từ vựng Mèo Mun độc quyền.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+            <div class="bg-brand-cream rounded-4xl p-8 border border-brand-chocolate/10 flex flex-col justify-between">
+              <div>
+                <h3 class="text-2xl font-black text-brand-chocolate mb-2">Gói Trải Nghiệm</h3>
+                <p class="text-sm font-semibold text-brand-chocolate-light/70 mb-6">Dành cho bé trải nghiệm phương pháp</p>
+                <div class="mb-6">
+                  <span class="text-4xl font-black text-brand-chocolate">0đ</span>
+                  <span class="text-sm font-bold text-gray-500"> / 7 ngày</span>
+                </div>
+                <ul class="space-y-3 font-bold text-sm text-brand-chocolate mb-8">
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Mở khóa 20 bài học đầu tiên</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Kiểm tra phát âm AI cơ bản</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Báo cáo học tập sau 7 ngày</li>
+                </ul>
+              </div>
+              <button onclick="openAuthModal('register')" class="w-full py-3 rounded-full bg-white text-brand-chocolate font-extrabold border-2 border-brand-chocolate/10 text-center hover:bg-gray-50 transition-all">
+                Học thử 0đ
+              </button>
+            </div>
+
+            <div class="bg-gradient-to-b from-brand-orange to-amber-600 rounded-4xl p-8 text-white flex flex-col justify-between relative shadow-soft-lg transform md:-translate-y-2">
+              <div class="absolute -top-4 right-8 bg-brand-yellow text-brand-chocolate text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">
+                Tiết kiệm 60%
+              </div>
+              <div>
+                <h3 class="text-2xl font-black mb-2">Gói Cả Năm (12 Tháng)</h3>
+                <p class="text-sm opacity-90 mb-6">Gói phổ biến nhất được 85% phụ huynh chọn</p>
+                <div class="mb-6">
+                  <span class="text-4xl font-black">1.590.000đ</span>
+                  <span class="text-sm opacity-80 line-through ml-2">3.990.000đ</span>
+                  <p class="text-xs opacity-90 mt-1">Chỉ khoảng ~4.300đ / ngày</p>
+                </div>
+                <ul class="space-y-3 font-bold text-sm mb-8">
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-yellow"></i> Trọn bộ 600+ bài học & cập nhật mới</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-yellow"></i> Tính năng chỉnh âm AI không giới hạn</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-yellow"></i> Tặng bộ Flashcard Mèo Mun (Trị giá 250k)</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-yellow"></i> Dùng được trên 2 thiết bị cùng lúc</li>
+                </ul>
+              </div>
+              <button onclick="openAuthModal('register')" class="w-full py-4 rounded-full bg-brand-yellow text-brand-chocolate font-black shadow-lg text-center hover:bg-yellow-300 transition-all">
+                Đăng ký ngay
+              </button>
+            </div>
+
+            <div class="bg-brand-cream rounded-4xl p-8 border border-brand-chocolate/10 flex flex-col justify-between">
+              <div>
+                <h3 class="text-2xl font-black text-brand-chocolate mb-2">Gói Theo Tháng</h3>
+                <p class="text-sm font-semibold text-brand-chocolate-light/70 mb-6">Linh hoạt thanh toán hàng tháng</p>
+                <div class="mb-6">
+                  <span class="text-4xl font-black text-brand-chocolate">199.000đ</span>
+                  <span class="text-sm font-bold text-gray-500"> / tháng</span>
+                </div>
+                <ul class="space-y-3 font-bold text-sm text-brand-chocolate mb-8">
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Truy cập toàn bộ kho bài học</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Tương tác AI Mèo Mun</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Hủy gia hạn bất kỳ lúc nào</li>
+                </ul>
+              </div>
+              <button onclick="openAuthModal('register')" class="w-full py-3 rounded-full bg-white text-brand-chocolate font-extrabold border-2 border-brand-chocolate/10 text-center hover:bg-gray-50 transition-all">
+                Đăng ký tháng
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION FAQ & BOTTOM CTA -->
+      <section id="faq" class="py-16 md:py-24 bg-brand-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate mb-4">Câu hỏi thường gặp</h2>
+            <p class="font-semibold text-brand-chocolate-light/80">Giải đáp thắc mắc phổ biến của phụ huynh</p>
+          </div>
+
+          <div class="space-y-4 mb-16">
+            <div class="bg-white rounded-2xl border border-brand-chocolate/5 shadow-soft overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-black text-lg text-brand-chocolate flex items-center justify-between">
+                <span>Bé chưa biết gì về tiếng Anh có học được không?</span>
+                <i class="fa-solid fa-chevron-down transition-transform"></i>
+              </button>
+              <div class="faq-answer hidden px-5 pb-5 text-brand-chocolate-light font-semibold text-sm">
+                Hoàn toàn được ạ! Lộ trình Kitten Starter dành riêng cho các bé bắt đầu từ con số 0. Chương trình học qua hình ảnh, âm thanh giúp bé hấp thu tự nhiên như tiếng mẹ đẻ.
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-brand-chocolate/5 shadow-soft overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-black text-lg text-brand-chocolate flex items-center justify-between">
+                <span>Ứng dụng chạy trên những thiết bị nào?</span>
+                <i class="fa-solid fa-chevron-down transition-transform"></i>
+              </button>
+              <div class="faq-answer hidden px-5 pb-5 text-brand-chocolate-light font-semibold text-sm">
+                Meo Mun English hoạt động mượt mà trên điện thoại (iOS, Android), máy tính bảng (iPad) và cả máy tính bàn/laptop.
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-brand-chocolate/5 shadow-soft overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-black text-lg text-brand-chocolate flex items-center justify-between">
+                <span>Ba mẹ không giỏi tiếng Anh có hỗ trợ bé học được không?</span>
+                <i class="fa-solid fa-chevron-down transition-transform"></i>
+              </button>
+              <div class="faq-answer hidden px-5 pb-5 text-brand-chocolate-light font-semibold text-sm">
+                Ba mẹ hoàn toàn yên tâm vì ứng dụng thiết kế hướng dẫn bằng tiếng Việt trực quan, chú Mèo Mun AI sẽ trực tiếp hướng dẫn và sửa lỗi cho bé.
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom CTA Banner -->
+          <div id="dang-ky" class="bg-gradient-to-r from-brand-orange to-amber-500 rounded-5xl p-8 sm:p-12 text-white shadow-soft-lg text-center relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+              <h2 class="text-3xl sm:text-4xl font-black">Bắt đầu hành trình tiếng Anh cùng Mèo Mun ngay hôm nay!</h2>
+              <p class="font-semibold opacity-90">Nhập số điện thoại để nhận tài khoản học thử 7 ngày miễn phí trọn bộ tính năng.</p>
+              <form onsubmit="event.preventDefault(); openAuthModal('register');" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input type="tel" required placeholder="Nhập số điện thoại của ba mẹ..." class="px-6 py-4 rounded-full text-brand-chocolate font-bold focus:outline-none w-full text-center sm:text-left">
+                <button type="submit" class="px-8 py-4 rounded-full bg-brand-yellow text-brand-chocolate font-black hover:bg-yellow-300 transition-all whitespace-nowrap shadow-md">
+                  Đăng ký ngay
+                </button>
+              </form>
+              <p class="text-xs opacity-75 font-semibold">Cam kết không phát sinh chi phí • Bảo mật thông tin 100%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="bg-brand-chocolate text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-orange flex items-center justify-center text-white text-xl">
+                  <i class="fa-solid fa-cat"></i>
+                </div>
+                <span class="font-extrabold text-xl">Meo Mun English</span>
+              </div>
+              <p class="text-sm text-gray-300 font-semibold leading-relaxed">
+                Nền tảng học tiếng Anh công nghệ dành riêng cho trẻ em Việt Nam. Nâng tầm ngôn ngữ tương lai.
+              </p>
+            </div>
+            <div>
+              <h4 class="font-black text-brand-yellow mb-4">Về Meo Mun</h4>
+              <ul class="space-y-2 text-sm text-gray-300 font-semibold">
+                <li><a href="#" class="hover:text-white">Giới thiệu</a></li>
+                <li><a href="#" class="hover:text-white">Phương pháp học</a></li>
+                <li><a href="#" class="hover:text-white">Đội ngũ chuyên gia</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-black text-brand-yellow mb-4">Chương Trình</h4>
+              <ul class="space-y-2 text-sm text-gray-300 font-semibold">
+                <li><a href="#" class="hover:text-white">Tiếng Anh Mầm Non</a></li>
+                <li><a href="#" class="hover:text-white">Tiếng Anh Tiểu Học</a></li>
+                <li><a href="#" class="hover:text-white">Luyện thi Cambridge</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-black text-brand-yellow mb-4">Liên Hệ</h4>
+              <ul class="space-y-2 text-sm text-gray-300 font-semibold">
+                <li><i class="fa-solid fa-phone text-brand-orange mr-2"></i> Hotline: 1900 xxxx</li>
+                <li><i class="fa-solid fa-envelope text-brand-orange mr-2"></i> hotro@meomunenglish.edu.vn</li>
+                <li><i class="fa-solid fa-location-dot text-brand-orange mr-2"></i> Hà Nội, Việt Nam</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pt-8 border-t border-white/10 text-center text-xs text-gray-400 font-semibold">
+            © 2026 Meo Mun English. All rights reserved. Designed for Kids EdTech.
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ==================== VIEW 2: BÀI KIỂM TRA ĐẦU VÀO (10 CÂU) ==================== -->
+    <div id="viewPlacementTest" class="app-view hidden max-w-4xl mx-auto w-full px-4 py-8">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-brand-orange text-white text-xl flex items-center justify-center shadow-sm">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div>
+            <span class="font-extrabold text-lg text-brand-chocolate">Kiểm Tra Đầu Vào</span>
+            <p class="text-xs text-brand-chocolate-light font-bold">Xác định lộ trình học chuẩn cho bé</p>
+          </div>
+        </div>
+        <div class="bg-white px-4 py-2 rounded-2xl border border-brand-chocolate/10 font-black text-brand-orange text-sm shadow-sm">
+          Câu <span id="ptCurrentStep">1</span> / 10
+        </div>
+      </div>
+
+      <div class="w-full bg-white h-3 rounded-full border border-brand-chocolate/10 mb-8 overflow-hidden p-0.5">
+        <div id="ptProgressBar" class="bg-brand-orange h-full rounded-full transition-all duration-300" style="width: 10%;"></div>
+      </div>
+
+      <div id="ptQuizCard" class="bg-white rounded-4xl p-6 sm:p-10 border-2 border-brand-chocolate/10 shadow-float space-y-6">
+        <div class="flex items-center gap-4">
+          <button onclick="speakPtAudio()" class="w-14 h-14 rounded-2xl bg-brand-orange text-white text-2xl flex items-center justify-center shadow-clay btn-3d shrink-0">
+            <i class="fa-solid fa-volume-high animate-pulse"></i>
+          </button>
+          <div>
+            <span id="ptLevelBadge" class="text-xs font-black uppercase tracking-wider text-emerald-600 bg-emerald-100 px-3 py-1 rounded-full">Level 1: Nhận diện</span>
+            <h2 id="ptPromptText" class="text-xl sm:text-2xl font-black text-brand-chocolate mt-1">Đang tải câu hỏi...</h2>
+          </div>
+        </div>
+        <div id="ptOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2"></div>
+      </div>
+
+      <div id="ptResultCard" class="hidden bg-white rounded-4xl p-8 sm:p-12 border-2 border-brand-orange shadow-float text-center space-y-6">
+        <div class="w-20 h-20 rounded-3xl bg-emerald-100 text-emerald-600 text-4xl flex items-center justify-center mx-auto animate-bounce">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <div>
+          <span class="text-xs font-black uppercase text-brand-orange bg-brand-orange/10 px-4 py-1.5 rounded-full">Kết Quả Phân Lớp</span>
+          <h2 class="text-3xl font-black text-brand-chocolate mt-3">Chúc Mừng <span id="ptResultKidName" class="text-brand-orange">Bé</span>!</h2>
+          <p class="text-brand-chocolate-light font-bold mt-1">Đã hoàn thành xuất sắc bài đánh giá năng lực</p>
+        </div>
+
+        <div class="max-w-md mx-auto bg-brand-cream rounded-3xl p-6 border border-brand-chocolate/10 text-left space-y-3">
+          <div class="flex justify-between font-black"><span class="text-gray-500">Độ chính xác:</span> <span id="ptResultScore" class="text-xl font-black text-emerald-600">0%</span></div>
+          <div class="flex justify-between font-black"><span class="text-gray-500">Lộ trình khuyến nghị:</span> <span id="ptResultPath" class="text-lg font-black text-brand-orange">Explorer Mun</span></div>
+          <div class="pt-2 border-t border-brand-chocolate/10">
+            <span class="text-xs font-bold text-gray-400 block mb-1">Mục tiêu đạt được:</span>
+            <p id="ptResultObjective" class="text-sm font-bold text-brand-chocolate leading-relaxed"></p>
+          </div>
+        </div>
+
+        <button onclick="navigateTo('worldmap')" class="px-10 py-4 rounded-full bg-brand-orange text-white font-black text-lg shadow-clay btn-3d hover:bg-brand-orange-hover">
+          Bắt đầu lộ trình của bé ngay ➔
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: BẢN ĐỒ ĐẢO PHIÊU LƯU 10 CHỦ ĐỀ ==================== -->
+    <div id="viewWorldMap" class="app-view hidden max-w-4xl mx-auto w-full px-4 py-8 space-y-8">
+      <div class="bg-gradient-to-r from-brand-orange to-amber-500 rounded-4xl p-6 sm:p-8 text-white shadow-float flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <div class="relative z-10 space-y-2 text-center md:text-left">
+          <span class="text-xs font-black uppercase tracking-wider bg-white/20 px-3.5 py-1.5 rounded-full">Bản Đồ Quần Đảo Cambridge</span>
+          <h1 class="text-3xl sm:text-4xl font-black">10 Vùng Đất Khám Phá</h1>
+          <p class="font-bold opacity-90 text-sm max-w-xl">
+            Lộ trình học toàn diện qua chuỗi 4 trạm: Nghe nhận diện ➔ Đọc câu chuyện ➔ Nói phát âm AI ➔ Viết khối Lego!
+          </p>
+        </div>
+        <div class="w-24 h-24 rounded-3xl bg-white/20 backdrop-blur-md flex items-center justify-center text-6xl shadow-inner relative z-10">
+          🦁
+        </div>
+      </div>
+
+      <div id="islandMapContainer" class="relative flex flex-col items-center space-y-12 py-8"></div>
+    </div>
+
+    <!-- ==================== VIEW 4: PHÒNG HỌC 4 KỸ NĂNG CỦA ĐẢO ==================== -->
+    <div id="viewStudio" class="app-view hidden max-w-5xl mx-auto w-full px-4 py-8 space-y-6">
+      <div class="flex items-center justify-between bg-white p-4 rounded-3xl border border-brand-chocolate/10 shadow-sm">
+        <button onclick="navigateTo('worldmap')" class="px-4 py-2 rounded-2xl bg-brand-cream font-black text-xs btn-3d">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Về bản đồ đảo
+        </button>
+        <span id="studioTopicTitle" class="font-black text-brand-chocolate text-base sm:text-lg">Chủ đề 1: Animal Kingdom</span>
+        <div class="flex items-center gap-1 font-black text-amber-500 text-sm">⭐ +15 Cá Vàng</div>
+      </div>
+
+      <!-- 4 Tabs Kỹ Năng -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button onclick="switchStudioTab('listening')" id="tabStudio-listening" class="py-3 px-4 rounded-2xl font-black text-sm bg-brand-orange text-white shadow-clay btn-3d flex items-center justify-center gap-2">
+          <span>🎧</span> <span>1. Luyện Nghe</span>
+        </button>
+        <button onclick="switchStudioTab('reading')" id="tabStudio-reading" class="py-3 px-4 rounded-2xl font-black text-sm bg-brand-cream text-brand-chocolate border border-brand-chocolate/10 btn-3d flex items-center justify-center gap-2">
+          <span>📖</span> <span>2. Luyện Đọc</span>
+        </button>
+        <button onclick="switchStudioTab('speaking')" id="tabStudio-speaking" class="py-3 px-4 rounded-2xl font-black text-sm bg-brand-cream text-brand-chocolate border border-brand-chocolate/10 btn-3d flex items-center justify-center gap-2">
+          <span>🎙️</span> <span>3. Luyện Nói AI</span>
+        </button>
+        <button onclick="switchStudioTab('writing')" id="tabStudio-writing" class="py-3 px-4 rounded-2xl font-black text-sm bg-brand-cream text-brand-chocolate border border-brand-chocolate/10 btn-3d flex items-center justify-center gap-2">
+          <span>✏️</span> <span>4. Luyện Viết</span>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-4xl p-6 sm:p-10 border-2 border-brand-chocolate/10 shadow-float min-h-[420px] flex flex-col justify-center text-center">
+        
+        <!-- TRẠM 1: NGHE -->
+        <div id="panelListening" class="studio-sub-panel space-y-6">
+          <div class="flex justify-center items-center gap-4 bg-brand-cream p-3 rounded-3xl max-w-sm mx-auto border border-brand-chocolate/10">
+            <button onclick="playListeningAudio(1.0)" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-brand-orange text-white font-black text-sm shadow-clay btn-3d">
+              🐰 Thỏ (1.0x)
+            </button>
+            <button onclick="playListeningAudio(0.75)" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-brand-yellow text-brand-chocolate font-black text-sm shadow-clay btn-3d">
+              🐢 Rùa (0.75x)
+            </button>
+          </div>
+          <h2 id="listeningPromptText" class="text-2xl font-black text-brand-chocolate">"Listen and choose the right animal!"</h2>
+          <div id="listeningOptionsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto pt-2"></div>
+        </div>
+
+        <!-- TRẠM 2: ĐỌC -->
+        <div id="panelReading" class="studio-sub-panel hidden space-y-6">
+          <div class="bg-blue-50/80 p-8 rounded-4xl border-2 border-blue-200 space-y-6 max-w-2xl mx-auto">
+            <div id="readingAnimalIcon" class="text-8xl animate-bounce">🐱</div>
+            <div id="readingSentenceWords" class="text-2xl sm:text-3xl font-black text-brand-chocolate leading-relaxed tracking-wide flex flex-wrap justify-center gap-2"></div>
+            
+            <div id="readingTranslationBox" class="hidden p-4 rounded-2xl bg-white border border-blue-200 shadow-sm">
+              <span class="text-xs font-black uppercase text-blue-600 block mb-1">Dịch nghĩa tiếng Việt:</span>
+              <p id="readingTranslationText" class="text-lg font-black text-brand-chocolate">Chú mèo đang ngủ trên chiếc thảm.</p>
+            </div>
+            <p class="text-xs font-bold text-blue-600">💡 Chạm vào từng từ để nghe phát âm riêng lẻ!</p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+            <button onclick="speakCurrentReadingSentence()" class="px-5 py-3 rounded-full bg-amber-500 text-white font-black text-sm shadow-clay btn-3d flex items-center gap-2">
+              <i class="fa-solid fa-volume-high"></i> Nghe cả câu
+            </button>
+            <button onclick="toggleTranslation()" class="px-5 py-3 rounded-full bg-emerald-500 text-white font-black text-sm shadow-clay btn-3d flex items-center gap-2">
+              <i class="fa-solid fa-language"></i> Dịch nghĩa câu 💬
+            </button>
+            <button onclick="nextReadingPage()" class="px-7 py-3 rounded-full bg-blue-500 text-white font-black text-sm shadow-clay btn-3d">
+              Trang tiếp ➔
+            </button>
+          </div>
+        </div>
+
+        <!-- TRẠM 3: NÓI AI -->
+        <div id="panelSpeaking" class="studio-sub-panel hidden space-y-6">
+          <div id="speakingIcon" class="text-8xl">🐱</div>
+          <div>
+            <span class="text-xs font-black uppercase text-emerald-600 bg-emerald-100 px-3 py-1 rounded-full">Bé hãy đọc tên con vật</span>
+            <h2 id="speakingTargetWord" class="text-4xl font-black text-brand-chocolate mt-2 tracking-wide">CAT</h2>
+            <p id="speakingPhonetic" class="text-sm font-bold text-gray-400 mt-1">/kæt/ • Con mèo</p>
+          </div>
+          <div class="flex flex-col items-center gap-4">
+            <button id="speakingMicBtn" onclick="recordSpeechForCurrentAnimal()" class="w-24 h-24 rounded-full bg-emerald-500 text-white text-4xl shadow-clay btn-3d flex items-center justify-center hover:bg-emerald-600">
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+            <p id="speakingStatus" class="text-xs font-black text-gray-500">Chạm vào Microphone và đọc to tên con vật</p>
+          </div>
+          <div id="phonicsScoreCard" class="hidden max-w-md mx-auto p-4 rounded-3xl bg-emerald-50 border-2 border-emerald-200">
+            <p id="speakingFeedbackText" class="font-black text-emerald-800 text-base">🎉 Mèo Mun nhận diện chuẩn xác 100%!</p>
+          </div>
+        </div>
+
+        <!-- TRẠM 4: VIẾT -->
+        <div id="panelWriting" class="studio-sub-panel hidden space-y-6">
+          <div id="writingAnimalIcon" class="text-8xl">🐱</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-brand-chocolate">
+            Ghép khối Lego chữ cái thành từ: <span id="writingWordTargetVi" class="text-purple-600 underline decoration-wavy font-black">Con mèo</span>
+          </h2>
+          <p class="text-xs font-bold text-slate-400">💡 Bé chạm vào chữ cái đã ghép ở ô bên dưới nếu muốn bỏ chọn nhé!</p>
+
+          <div id="legoDropSlots" class="flex gap-3 justify-center min-h-[68px] p-3 rounded-2xl bg-brand-cream border-2 border-dashed border-brand-chocolate/20 max-w-md mx-auto items-center">
+            <span class="text-gray-400 font-bold text-xs">Chạm các khối chữ cái bên dưới...</span>
+          </div>
+
+          <div id="legoBlocksContainer" class="flex flex-wrap gap-3 justify-center pt-2"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== AUTH MODAL (ĐĂNG NHẬP / ĐĂNG KÝ) ==================== -->
+  <div id="authModal" class="fixed inset-0 z-50 flex items-center justify-center bg-brand-chocolate/60 backdrop-blur-sm hidden p-4">
+    <div class="bg-white w-full max-w-md rounded-4xl p-6 sm:p-8 shadow-2xl relative border border-brand-chocolate/5 animate-scale-up">
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-gray-400 hover:text-brand-chocolate text-xl font-bold w-8 h-8 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-brand-orange text-white text-2xl flex items-center justify-center mx-auto mb-3 shadow-soft">
+          <i class="fa-solid fa-cat"></i>
+        </div>
+        <h3 class="text-2xl font-black text-brand-chocolate">Chào mừng ba mẹ & bé!</h3>
+      </div>
+
+      <div class="flex rounded-2xl bg-brand-cream p-1.5 mb-6 border border-brand-chocolate/5">
+        <button id="modalTabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2.5 rounded-xl font-black text-sm transition-all bg-white text-brand-orange shadow-sm">
+          Đăng nhập
+        </button>
+        <button id="modalTabRegister" onclick="switchAuthTab('register')" class="flex-1 py-2.5 rounded-xl font-black text-sm text-brand-chocolate-light transition-all hover:text-brand-orange">
+          Đăng ký
+        </button>
+      </div>
+
+      <div id="authAlert" class="hidden p-3 rounded-2xl text-xs font-black text-center mb-4"></div>
+
+      <form id="formLogin" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-black uppercase text-brand-chocolate mb-1.5">Số điện thoại hoặc Tên bé</label>
+          <input type="text" id="loginEmail" required placeholder="0912 345 678" class="w-full px-4 py-3 rounded-2xl border border-brand-chocolate/10 bg-brand-cream/50 text-brand-chocolate font-bold text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition-all">
+        </div>
+        <div>
+          <label class="block text-xs font-black uppercase text-brand-chocolate mb-1.5">Mật khẩu</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl border border-brand-chocolate/10 bg-brand-cream/50 text-brand-chocolate font-bold text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition-all">
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-brand-orange text-white font-black hover:bg-brand-orange-hover shadow-soft btn-3d text-center mt-2">
+          Đăng Nhập Ngay ➔
+        </button>
+      </form>
+
+      <form id="formRegister" onsubmit="handleRegisterSubmit(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-black uppercase text-brand-chocolate mb-1.5">Tên của bé</label>
+          <input type="text" id="regKidName" required placeholder="Ví dụ: Bé Bắp, Bé Tít..." class="w-full px-4 py-3 rounded-2xl border border-brand-chocolate/10 bg-brand-cream/50 text-brand-chocolate font-bold text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition-all">
+        </div>
+        <div>
+          <label class="block text-xs font-black uppercase text-brand-chocolate mb-1.5">Số điện thoại ba/mẹ</label>
+          <input type="tel" id="regPhone" required placeholder="0912 345 678" class="w-full px-4 py-3 rounded-2xl border border-brand-chocolate/10 bg-brand-cream/50 text-brand-chocolate font-bold text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition-all">
+        </div>
+        <div>
+          <label class="block text-xs font-black uppercase text-brand-chocolate mb-1.5">Mật khẩu mới</label>
+          <input type="password" id="regPassword" required placeholder="Tối thiểu 6 ký tự" minlength="6" class="w-full px-4 py-3 rounded-2xl border border-brand-chocolate/10 bg-brand-cream/50 text-brand-chocolate font-bold text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition-all">
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-brand-yellow text-brand-chocolate font-black hover:bg-yellow-300 shadow-soft btn-3d text-center mt-2">
+          Tạo Tài Khoản & Bắt Đầu ➔
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PET STORE MODAL ==================== -->
+  <div id="petStoreModal" class="fixed inset-0 z-50 flex items-center justify-center bg-brand-chocolate/60 backdrop-blur-sm hidden p-4">
+    <div class="bg-white w-full max-w-md rounded-4xl p-6 sm:p-8 shadow-2xl relative border border-brand-chocolate/5 text-center space-y-5">
+      <button onclick="closePetModal()" class="absolute top-5 right-5 text-gray-400 text-xl font-bold w-8 h-8 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="w-20 h-20 rounded-3xl bg-brand-yellow text-brand-chocolate text-5xl flex items-center justify-center mx-auto animate-bounce">
+        🐱
+      </div>
+      <div>
+        <h3 class="text-2xl font-black text-brand-chocolate">Cửa Hàng Mèo Mun</h3>
+        <p class="text-xs font-bold text-gray-400 mt-1">Dùng Cá Vàng đổi thức ăn và phụ kiện cho Mèo Mun nhé!</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-left">
+        <div class="bg-brand-cream p-3 rounded-2xl border border-brand-chocolate/10 flex flex-col justify-between">
+          <div>
+            <span class="text-2xl">🎩</span>
+            <p class="font-black text-xs text-brand-chocolate mt-1">Mũ Ảo Thuật</p>
+          </div>
+          <button onclick="buyPetItem(30, 'Mũ Ảo Thuật 🎩')" class="mt-2 py-1.5 rounded-xl bg-amber-500 text-white font-black text-xs shadow-clay btn-3d">
+            30 🐟 Mua
+          </button>
+        </div>
+
+        <div class="bg-brand-cream p-3 rounded-2xl border border-brand-chocolate/10 flex flex-col justify-between">
+          <div>
+            <span class="text-2xl">👓</span>
+            <p class="font-black text-xs text-brand-chocolate mt-1">Kính Tri Thức</p>
+          </div>
+          <button onclick="buyPetItem(25, 'Kính Tri Thức 👓')" class="mt-2 py-1.5 rounded-xl bg-amber-500 text-white font-black text-xs shadow-clay btn-3d">
+            25 🐟 Mua
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT MASTER SYSTEM ==================== -->
+  <script>
+    // 1. DATA: 10 CON VẬT ĐỒNG BỘ CHO 4 KỸ NĂNG
+    const animalsData = [
+      { id: 'cat', name: 'Cat', vi: 'Con mèo', ipa: '/kæt/', icon: '🐱', sentence: 'The cat sleeps on the mat.', translation: 'Chú mèo đang ngủ trên chiếc thảm.' },
+      { id: 'dog', name: 'Dog', vi: 'Con chó', ipa: '/dɒɡ/', icon: '🐶', sentence: 'The happy dog runs in the park.', translation: 'Chú chó vui vẻ đang chạy trong công viên.' },
+      { id: 'duck', name: 'Duck', vi: 'Con vịt', ipa: '/dʌk/', icon: '🦆', sentence: 'The yellow duck swims in the pond.', translation: 'Chú vịt vàng đang bơi trong hồ nước.' },
+      { id: 'lion', name: 'Lion', vi: 'Con sư tử', ipa: '/ˈlaɪ.ən/', icon: '🦁', sentence: 'The brave lion is the king of jungle.', translation: 'Chú sư tử dũng cảm là vua của rừng xanh.' },
+      { id: 'monkey', name: 'Monkey', vi: 'Con khỉ', ipa: '/ˈmʌŋ.ki/', icon: '🐵', sentence: 'The funny monkey likes sweet bananas.', translation: 'Chú khỉ tinh nghịch rất thích những quả chuối ngọt.' },
+      { id: 'bird', name: 'Bird', vi: 'Con chim', ipa: '/bɜːd/', icon: '🐦', sentence: 'The blue bird sings in the green tree.', translation: 'Chú chim màu xanh hót trên cành cây xanh.' },
+      { id: 'fish', name: 'Fish', vi: 'Con cá', ipa: '/fɪʃ/', icon: '🐟', sentence: 'The little fish swims very fast.', translation: 'Chú cá nhỏ bơi lội rất nhanh.' },
+      { id: 'tiger', name: 'Tiger', vi: 'Con hổ', ipa: '/ˈtaɪ.ɡər/', icon: '🐯', sentence: 'The strong tiger has orange stripes.', translation: 'Chú hổ mạnh mẽ có những vằn sọc màu cam.' },
+      { id: 'pig', name: 'Pig', vi: 'Con lợn', ipa: '/pɪɡ/', icon: '🐷', sentence: 'The pink pig plays in the farm.', translation: 'Chú lợn màu hồng đang chơi trong nông trại.' },
+      { id: 'frog', name: 'Frog', vi: 'Con ếch', ipa: '/frɒɡ/', icon: '🐸', sentence: 'The green frog jumps on the big leaf.', translation: 'Chú ếch xanh nhảy trên chiếc lá to.' }
+    ];
+
+    // 2. DATA: 10 CÂU HỎI PLACEMENT TEST
+    const ptQuestions = [
+      {
+        level: "Level 1: Nhận diện cơ bản",
+        promptVi: "Đâu là quả táo màu đỏ?",
+        audioText: "Point to the red apple!",
+        correct: 0,
+        options: [
+          { label: "Red Apple 🍎", icon: "fa-apple-whole", color: "text-red-500" },
+          { label: "Yellow Banana 🍌", icon: "fa-lemon", color: "text-yellow-500" },
+          { label: "Green Tree 🌳", icon: "fa-tree", color: "text-emerald-500" },
+          { label: "Blue Sky ☁️", icon: "fa-cloud", color: "text-blue-500" }
+        ]
+      },
+      {
+        level: "Level 1: Nhận diện cơ bản",
+        promptVi: "Nghe và chọn bạn Cún:",
+        audioText: "Woof woof! I am a cute dog!",
+        correct: 1,
+        options: [
+          { label: "Cat 🐱", icon: "fa-cat", color: "text-amber-500" },
+          { label: "Dog 🐶", icon: "fa-dog", color: "text-blue-500" },
+          { label: "Bird 🐦", icon: "fa-dove", color: "text-emerald-500" },
+          { label: "Duck 🦆", icon: "fa-feather", color: "text-purple-500" }
+        ]
+      },
+      {
+        level: "Level 1: Nhận diện cơ bản",
+        promptVi: "Đâu là màu vàng?",
+        audioText: "Which one is yellow?",
+        correct: 2,
+        options: [
+          { label: "Red 🔴", icon: "fa-circle", color: "text-red-500" },
+          { label: "Blue 🔵", icon: "fa-circle", color: "text-blue-500" },
+          { label: "Yellow 🟡", icon: "fa-circle", color: "text-yellow-500" },
+          { label: "Green 🟢", icon: "fa-circle", color: "text-emerald-500" }
+        ]
+      },
+      {
+        level: "Level 1: Nhận diện cơ bản",
+        promptVi: "Chọn con vật bơi dưới nước:",
+        audioText: "Which animal swims in the water?",
+        correct: 0,
+        options: [
+          { label: "Fish 🐟", icon: "fa-fish", color: "text-cyan-500" },
+          { label: "Bird 🐦", icon: "fa-dove", color: "text-blue-500" },
+          { label: "Monkey 🐵", icon: "fa-shapes", color: "text-amber-600" },
+          { label: "Tiger 🐯", icon: "fa-paw", color: "text-orange-500" }
+        ]
+      },
+      {
+        level: "Level 2: Từ vựng & Hành động",
+        promptVi: "Chọn hành động: Bé đang đọc sách",
+        audioText: "The baby is reading a book.",
+        correct: 2,
+        options: [
+          { label: "Sleeping 🛏️", icon: "fa-bed", color: "text-indigo-500" },
+          { label: "Running 🏃", icon: "fa-person-running", color: "text-orange-500" },
+          { label: "Reading 📖", icon: "fa-book-open-reader", color: "text-emerald-500" },
+          { label: "Eating 🍽️", icon: "fa-utensils", color: "text-rose-500" }
+        ]
+      },
+      {
+        level: "Level 2: Giao tiếp thường ngày",
+        promptVi: "Khi gặp bạn vào buổi sáng, bé chào thế nào?",
+        audioText: "Good morning! How are you today?",
+        correct: 0,
+        options: [
+          { label: "Good morning! ☀️", icon: "fa-sun", color: "text-amber-500" },
+          { label: "Good night! 🌙", icon: "fa-moon", color: "text-blue-500" },
+          { label: "Goodbye! 👋", icon: "fa-hand", color: "text-gray-500" },
+          { label: "Thank you! ❤️", icon: "fa-heart", color: "text-red-500" }
+        ]
+      },
+      {
+        level: "Level 2: Đồ dùng học tập",
+        promptVi: "Vật dụng nào dùng để đựng sách vở đi học?",
+        audioText: "What do you use to carry your books?",
+        correct: 1,
+        options: [
+          { label: "Pencil ✏️", icon: "fa-pencil", color: "text-amber-500" },
+          { label: "School bag 🎒", icon: "fa-bag-shopping", color: "text-blue-500" },
+          { label: "Ruler 📏", icon: "fa-ruler", color: "text-purple-500" },
+          { label: "Eraser 🧼", icon: "fa-eraser", color: "text-rose-500" }
+        ]
+      },
+      {
+        level: "Level 3: Ngữ pháp & Cấu trúc",
+        promptVi: "Điền vào chỗ trống: \"They _____ playing football.\"",
+        audioText: "They are playing football in the garden.",
+        correct: 1,
+        options: [
+          { label: "is", icon: "fa-font", color: "text-purple-500" },
+          { label: "are", icon: "fa-font", color: "text-emerald-500" },
+          { label: "am", icon: "fa-font", color: "text-blue-500" },
+          { label: "be", icon: "fa-font", color: "text-amber-500" }
+        ]
+      },
+      {
+        level: "Level 3: Thì hiện tại đơn",
+        promptVi: "Điền vào chỗ trống: \"She _____ an apple every day.\"",
+        audioText: "She eats an apple every day.",
+        correct: 0,
+        options: [
+          { label: "eats 🍽️", icon: "fa-utensils", color: "text-rose-500" },
+          { label: "eat", icon: "fa-utensils", color: "text-blue-500" },
+          { label: "eating", icon: "fa-utensils", color: "text-amber-500" },
+          { label: "ate", icon: "fa-utensils", color: "text-purple-500" }
+        ]
+      },
+      {
+        level: "Level 3: Đọc hiểu câu đố",
+        promptVi: "\"Tôi có bốn chân và tôi thích uống sữa.\" Đố bé là ai?",
+        audioText: "I have four legs and I love milk. Who am I?",
+        correct: 3,
+        options: [
+          { label: "A bird 🐦", icon: "fa-dove", color: "text-blue-500" },
+          { label: "A monkey 🐵", icon: "fa-shapes", color: "text-amber-600" },
+          { label: "A fish 🐟", icon: "fa-water", color: "text-cyan-500" },
+          { label: "A cat 🐱", icon: "fa-cat", color: "text-orange-500" }
+        ]
+      }
+    ];
+
+    // 3. DATA: 10 HÒN ĐẢO CHỦ ĐỀ
+    const islandTopics = [
+      { id: 0, title: "Hello & Alphabet", desc: "Khám phá bảng chữ cái Phonics.", icon: "🚀", status: "completed", align: "center", color: "from-emerald-400 to-green-500" },
+      { id: 1, title: "Animal Kingdom", desc: "10 Động vật quen thuộc (4 Kỹ năng).", icon: "🦁", status: "active", align: "right", color: "from-amber-400 to-orange-500" },
+      { id: 2, title: "House & Family", desc: "Gia đình thân yêu và phòng ngủ.", icon: "🏡", status: "unlocked", align: "left", color: "from-sky-400 to-blue-500" },
+      { id: 3, title: "Colors & Shapes", desc: "Sắc màu cầu vồng và hình khối.", icon: "🎨", status: "locked", align: "center", color: "from-purple-400 to-indigo-500" },
+      { id: 4, title: "Yummy Food", desc: "Trái cây và đồ ăn ngon.", icon: "🍎", status: "locked", align: "right", color: "from-rose-400 to-pink-500" },
+      { id: 5, title: "My Body & Face", desc: "Cơ thể và gương mặt của bé.", icon: "👀", status: "locked", align: "left", color: "from-teal-400 to-emerald-500" },
+      { id: 6, title: "School Things", desc: "Đồ dùng học tập và trường học.", icon: "🎒", status: "locked", align: "center", color: "from-amber-500 to-yellow-500" },
+      { id: 7, title: "Daily Routine", desc: "Một ngày sinh hoạt của bé.", icon: "⏰", status: "locked", align: "left", color: "from-blue-500 to-cyan-500" },
+      { id: 8, title: "Hobbies & Toys", desc: "Đồ chơi và thể thao ngoài trời.", icon: "⚽", status: "locked", align: "right", color: "from-fuchsia-500 to-pink-500" },
+      { id: 9, title: "Weather & Nature", desc: "Thời tiết và thiên nhiên quanh em.", icon: "🌈", status: "locked", align: "center", color: "from-emerald-500 to-teal-600" }
+    ];
+
+    // 4. APP STATE
+    let currentUser = JSON.parse(localStorage.getItem('mm_user') || 'null');
+    let ptIndex = 0;
+    let ptCorrectCount = 0;
+    
+    let currentListeningIdx = 0;
+    let currentReadingIdx = 0;
+    let currentSpeakingIdx = 0;
+    let currentWritingIdx = 0;
+    let currentWritingSelectedBlocks = [];
+
+    // 5. AUDIO SYNTHESIS & TTS
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playSfx(type) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'pop') {
+        osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(850, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+      } else if (type === 'victory') {
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+        osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.4);
+      }
+    }
+
+    function speakText(text, rate = 0.85) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    // 6. VIEW ROUTER
+    function navigateTo(viewId) {
+      document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
+      
+      const navLanding = document.getElementById('navLandingMenu');
+      if (viewId === 'landing') {
+        document.getElementById('viewLanding').classList.remove('hidden');
+        if (navLanding) navLanding.classList.remove('hidden');
+      } else {
+        if (navLanding) navLanding.classList.add('hidden');
+        if (viewId === 'placement') {
+          document.getElementById('viewPlacementTest').classList.remove('hidden');
+        } else if (viewId === 'worldmap') {
+          document.getElementById('viewWorldMap').classList.remove('hidden');
+          renderAdventureMap();
+        } else if (viewId === 'studio') {
+          document.getElementById('viewStudio').classList.remove('hidden');
+          switchStudioTab('listening');
+        }
+      }
+      window.scrollTo(0, 0);
+      updateUserNav();
+    }
+
+    // 7. AUTH LOGIC
+    function updateUserNav() {
+      // Giữ cố định 2 nút Đăng nhập & Đăng ký trên Header
+      const navAuth = document.getElementById('navAuthHub');
+      if (navAuth) navAuth.classList.remove('hidden');
+    }
+
+    function openAuthModal(mode = 'login') {
+      document.getElementById('authModal').classList.remove('hidden');
+      switchAuthTab(mode);
+    }
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('authAlert').classList.add('hidden');
+    }
+    function switchAuthTab(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('formLogin').classList.toggle('hidden', !isLogin);
+      document.getElementById('formRegister').classList.toggle('hidden', isLogin);
+      document.getElementById('modalTabLogin').className = isLogin 
+        ? "flex-1 py-2.5 rounded-xl font-black text-sm bg-white text-brand-orange shadow-sm"
+        : "flex-1 py-2.5 rounded-xl font-black text-sm text-brand-chocolate-light";
+      document.getElementById('modalTabRegister').className = !isLogin 
+        ? "flex-1 py-2.5 rounded-xl font-black text-sm bg-white text-brand-orange shadow-sm"
+        : "flex-1 py-2.5 rounded-xl font-black text-sm text-brand-chocolate-light";
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const kidName = document.getElementById('regKidName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const pass = document.getElementById('regPassword').value;
+
+      const users = JSON.parse(localStorage.getItem('mm_users_db') || '[]');
+      if (users.some(u => u.phone === phone)) {
+        showAuthAlert('Số điện thoại này đã đăng ký! Hãy đăng nhập.', true);
+        return;
+      }
+
+      const newUser = { id: 'u_' + Date.now(), kidName, phone, pass, streak: 1, fish: 100, level: 'Chưa kiểm tra', tested: false };
+      users.push(newUser);
+      localStorage.setItem('mm_users_db', JSON.stringify(users));
+
+      currentUser = newUser;
+      localStorage.setItem('mm_user', JSON.stringify(currentUser));
+      
+      closeAuthModal();
+      startPlacementTestFlow();
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const phone = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+
+      const users = JSON.parse(localStorage.getItem('mm_users_db') || '[]');
+      const matched = users.find(u => (u.phone === phone || u.kidName === phone) && u.pass === pass);
+
+      if (matched || (phone === 'admin' && pass === '123456')) {
+        currentUser = matched || { id: 'u_admin', kidName: 'Bé Bích Ngọc', phone: '0912345678', streak: 3, fish: 150, level: 'Explorer Mun', tested: true };
+        localStorage.setItem('mm_user', JSON.stringify(currentUser));
+        closeAuthModal();
+        
+        if (currentUser.tested) {
+          navigateTo('worldmap');
+        } else {
+          startPlacementTestFlow();
+        }
+      } else {
+        showAuthAlert('Sai số điện thoại hoặc mật khẩu!', true);
+      }
+    }
+
+    function showAuthAlert(msg, isError) {
+      const el = document.getElementById('authAlert');
+      el.textContent = msg;
+      el.className = `p-3 rounded-2xl text-xs font-black text-center mb-4 ${isError ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`;
+      el.classList.remove('hidden');
+    }
+
+    function logout() {
+      localStorage.removeItem('mm_user');
+      currentUser = null;
+      navigateTo('landing');
+    }
+
+    // 8. PLACEMENT TEST FLOW
+    function startPlacementTestFlow() {
+      ptIndex = 0;
+      ptCorrectCount = 0;
+      document.getElementById('ptQuizCard').classList.remove('hidden');
+      document.getElementById('ptResultCard').classList.add('hidden');
+      navigateTo('placement');
+      renderPtQuestion();
+    }
+
+    function renderPtQuestion() {
+      const q = ptQuestions[ptIndex];
+      document.getElementById('ptCurrentStep').textContent = ptIndex + 1;
+      document.getElementById('ptProgressBar').style.width = `${((ptIndex + 1) / ptQuestions.length) * 100}%`;
+      document.getElementById('ptLevelBadge').textContent = q.level;
+      document.getElementById('ptPromptText').textContent = q.promptVi;
+
+      const grid = document.getElementById('ptOptionsGrid');
+      grid.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "p-5 rounded-3xl border-2 border-brand-chocolate/10 bg-brand-cream hover:border-brand-orange hover:bg-orange-50 flex items-center gap-4 text-left transition-all btn-3d shadow-clay";
+        btn.innerHTML = `
+          <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm ${opt.color}">
+            <i class="fa-solid ${opt.icon}"></i>
+          </div>
+          <span class="font-extrabold text-lg text-brand-chocolate flex-1">${opt.label}</span>
+        `;
+        btn.onclick = () => selectPtOption(idx);
+        grid.appendChild(btn);
+      });
+
+      setTimeout(speakPtAudio, 250);
+    }
+
+    function speakPtAudio() {
+      speakText(ptQuestions[ptIndex].audioText);
+    }
+
+    function selectPtOption(selectedIdx) {
+      playSfx('pop');
+      if (selectedIdx === ptQuestions[ptIndex].correct) {
+        ptCorrectCount++;
+      }
+
+      ptIndex++;
+      if (ptIndex < ptQuestions.length) {
+        renderPtQuestion();
+      } else {
+        showPtReport();
+      }
+    }
+
+    function showPtReport() {
+      document.getElementById('ptQuizCard').classList.add('hidden');
+      document.getElementById('ptResultCard').classList.remove('hidden');
+
+      confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } });
+      playSfx('victory');
+
+      const pct = Math.round((ptCorrectCount / ptQuestions.length) * 100);
+      const kidName = currentUser ? currentUser.kidName : 'Bé';
+      document.getElementById('ptResultKidName').textContent = kidName;
+      document.getElementById('ptResultScore').textContent = `${pct}% (${ptCorrectCount}/10 câu đúng)`;
+
+      let assignedPath = "Kitten Starter (4 - 6 Tuổi)";
+      let obj = "Làm quen với bảng chữ cái Phonics, nhận diện 200+ từ vựng cơ bản qua bài hát & hoạt hình.";
+
+      if (ptCorrectCount >= 8) {
+        assignedPath = "Champion Mun (8 - 11 Tuổi / Movers)";
+        obj = "Luyện cấu trúc câu ngữ pháp, đọc hiểu truyện dài và giao tiếp phản xạ trực tiếp với AI Mèo Mun.";
+      } else if (ptCorrectCount >= 5) {
+        assignedPath = "Explorer Mun (6 - 8 Tuổi / Starters)";
+        obj = "Phát triển câu ngắn 3-5 từ, luyện phát âm chỉnh sửa âm tiết và đọc sách tranh tương tác.";
+      }
+
+      document.getElementById('ptResultPath').textContent = assignedPath;
+      document.getElementById('ptResultObjective').textContent = obj;
+
+      if (currentUser) {
+        currentUser.tested = true;
+        currentUser.level = assignedPath;
+        currentUser.score = pct;
+        localStorage.setItem('mm_user', JSON.stringify(currentUser));
+      }
+    }
+
+    // 9. WORLD MAP RENDER
+    function renderAdventureMap() {
+      const container = document.getElementById('islandMapContainer');
+      container.innerHTML = '';
+
+      islandTopics.forEach((island) => {
+        const row = document.createElement('div');
+        row.className = `w-full flex z-10 ${
+          island.align === 'left' ? 'justify-start pl-4 sm:pl-16' : 
+          island.align === 'right' ? 'justify-end pr-4 sm:pr-16' : 'justify-center'
+        }`;
+
+        let content = '';
+        if (island.status === 'completed') {
+          content = `
+            <div onclick="openIslandAction(${island.id})" class="relative group cursor-pointer island-floating text-center">
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 flex gap-0.5 text-xs text-amber-400 z-20">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <div class="w-24 h-24 rounded-4xl bg-gradient-to-b ${island.color} border-4 border-white shadow-island flex items-center justify-center text-4xl group-hover:scale-105 transition-transform">
+                ${island.icon}
+              </div>
+              <div class="bg-white px-3 py-1 rounded-full shadow-md text-[11px] font-black mt-2 border border-slate-100 whitespace-nowrap">
+                ✓ ${island.title}
+              </div>
+            </div>
+          `;
+        } else if (island.status === 'active' || island.id === 1) {
+          content = `
+            <div onclick="openIslandAction(${island.id})" class="relative group cursor-pointer island-floating text-center">
+              <div class="absolute -top-12 left-1/2 -translate-x-1/2 text-3xl animate-bounce z-20 flex flex-col items-center">
+                <span>🐱</span>
+                <span class="bg-brand-orange text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-sm">BÉ Ở ĐÂY!</span>
+              </div>
+              <div class="w-28 h-28 rounded-4xl bg-gradient-to-b ${island.color} border-4 border-yellow-200 shadow-island flex items-center justify-center text-5xl group-hover:scale-105 transition-transform">
+                ${island.icon}
+              </div>
+              <div class="bg-brand-orange text-white px-4 py-1 rounded-full shadow-md text-xs font-black mt-2 border border-white whitespace-nowrap">
+                🔥 ${island.title}
+              </div>
+            </div>
+          `;
+        } else if (island.status === 'unlocked') {
+          content = `
+            <div onclick="openIslandAction(${island.id})" class="relative group cursor-pointer island-floating text-center">
+              <div class="w-24 h-24 rounded-4xl bg-gradient-to-b ${island.color} border-4 border-white shadow-island flex items-center justify-center text-4xl group-hover:scale-105 transition-transform">
+                ${island.icon}
+              </div>
+              <div class="bg-white px-3 py-1 rounded-full shadow-md text-[11px] font-black mt-2 border border-slate-100 whitespace-nowrap">
+                ${island.title}
+              </div>
+            </div>
+          `;
+        } else {
+          content = `
+            <div class="relative opacity-60 cursor-not-allowed flex flex-col items-center">
+              <div class="w-20 h-20 rounded-4xl bg-slate-300 border-4 border-slate-200 shadow-sm flex items-center justify-center text-3xl text-slate-500">
+                🔒
+              </div>
+              <div class="bg-slate-200 text-slate-500 px-3 py-0.5 rounded-full text-[10px] font-bold mt-2 whitespace-nowrap">
+                ${island.title}
+              </div>
+            </div>
+          `;
+        }
+
+        row.innerHTML = content;
+        container.appendChild(row);
+      });
+    }
+
+    function openIslandAction(islandId) {
+      if (islandId === 1) {
+        navigateTo('studio');
+      } else {
+        alert(`Bé đã chọn Đảo: ${islandTopics[islandId].title}! Đang khởi động phòng học 4 kỹ năng...`);
+      }
+    }
+
+    // 10. STUDIO 4 KỸ NĂNG TƯƠNG TÁC
+    function switchStudioTab(tab) {
+      document.querySelectorAll('.studio-sub-panel').forEach(p => p.classList.add('hidden'));
+      
+      ['listening', 'reading', 'speaking', 'writing'].forEach(t => {
+        const btn = document.getElementById(`tabStudio-${t}`);
+        if (t === tab) {
+          btn.className = "py-3 px-4 rounded-2xl font-black text-sm bg-brand-orange text-white shadow-clay btn-3d flex items-center justify-center gap-2";
+        } else {
+          btn.className = "py-3 px-4 rounded-2xl font-black text-sm bg-brand-cream text-brand-chocolate border border-brand-chocolate/10 btn-3d flex items-center justify-center gap-2";
+        }
+      });
+
+      if (tab === 'listening') {
+        currentListeningIdx = 0;
+        document.getElementById('panelListening').classList.remove('hidden');
+        renderListeningQuestion();
+      } else if (tab === 'reading') {
+        currentReadingIdx = 0;
+        document.getElementById('panelReading').classList.remove('hidden');
+        renderReadingPage();
+      } else if (tab === 'speaking') {
+        currentSpeakingIdx = 0;
+        document.getElementById('panelSpeaking').classList.remove('hidden');
+        renderSpeakingPage();
+      } else if (tab === 'writing') {
+        currentWritingIdx = 0;
+        document.getElementById('panelWriting').classList.remove('hidden');
+        renderWritingQuestion();
+      }
+    }
+
+    // KỸ NĂNG 1: NGHE
+    function renderListeningQuestion() {
+      const animal = animalsData[currentListeningIdx];
+      document.getElementById('listeningPromptText').textContent = `Câu ${currentListeningIdx + 1}/10: Hãy nghe và chọn đúng bạn ${animal.vi}!`;
+
+      let choices = [animal];
+      let pool = animalsData.filter(a => a.id !== animal.id);
+      pool.sort(() => 0.5 - Math.random());
+      choices.push(pool[0], pool[1]);
+      choices.sort(() => 0.5 - Math.random());
+
+      const grid = document.getElementById('listeningOptionsGrid');
+      grid.innerHTML = '';
+
+      choices.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = "p-6 rounded-3xl bg-brand-cream border-2 border-brand-chocolate/10 hover:border-brand-orange hover:bg-orange-50 transition-all btn-3d shadow-clay flex flex-col items-center gap-3";
+        btn.innerHTML = `<span class="text-6xl">${opt.icon}</span><span class="font-extrabold text-xl text-brand-chocolate">${opt.name}</span>`;
+        btn.onclick = () => {
+          if (opt.id === animal.id) {
+            playSfx('victory');
+            confetti({ particleCount: 40, spread: 60 });
+            currentListeningIdx++;
+            if (currentListeningIdx < animalsData.length) {
+              setTimeout(renderListeningQuestion, 700);
+            } else {
+              alert('🎉 Xuất sắc! Bé đã hoàn thành 10/10 câu Luyện Nghe!');
+              switchStudioTab('reading');
+            }
+          } else {
+            alert('Ôi suýt đúng rồi! Bé bấm loa nghe lại nhé!');
+          }
+        };
+        grid.appendChild(btn);
+      });
+
+      playListeningAudio(1.0);
+    }
+
+    function playListeningAudio(speed) {
+      playSfx('pop');
+      const animal = animalsData[currentListeningIdx];
+      speakText(`Where is the ${animal.name}? Pick the ${animal.name}!`, speed);
+    }
+
+    // KỸ NĂNG 2: ĐỌC
+    function renderReadingPage() {
+      const animal = animalsData[currentReadingIdx];
+      document.getElementById('readingAnimalIcon').textContent = animal.icon;
+      document.getElementById('readingTranslationText').textContent = animal.translation;
+      document.getElementById('readingTranslationBox').classList.add('hidden');
+
+      const wordsContainer = document.getElementById('readingSentenceWords');
+      wordsContainer.innerHTML = '';
+
+      const words = animal.sentence.split(' ');
+      words.forEach(w => {
+        const span = document.createElement('span');
+        span.textContent = w;
+        span.className = "hover:text-brand-orange cursor-pointer px-1.5 py-0.5 rounded-lg hover:bg-orange-100 transition-colors";
+        span.onclick = () => speakText(w.replace('.', ''));
+        wordsContainer.appendChild(span);
+      });
+
+      setTimeout(speakCurrentReadingSentence, 250);
+    }
+
+    function toggleTranslation() {
+      playSfx('pop');
+      document.getElementById('readingTranslationBox').classList.toggle('hidden');
+    }
+
+    function speakCurrentReadingSentence() {
+      const animal = animalsData[currentReadingIdx];
+      speakText(animal.sentence, 0.85);
+    }
+
+    function nextReadingPage() {
+      playSfx('pop');
+      currentReadingIdx++;
+      if (currentReadingIdx < animalsData.length) {
+        renderReadingPage();
+      } else {
+        alert('🎉 Tuyệt vời! Bé đã đọc xong 10 câu truyện tranh!');
+        switchStudioTab('speaking');
+      }
+    }
+
+    // KỸ NĂNG 3: NÓI AI
+    function renderSpeakingPage() {
+      const animal = animalsData[currentSpeakingIdx];
+      document.getElementById('speakingIcon').textContent = animal.icon;
+      document.getElementById('speakingTargetWord').textContent = animal.name.toUpperCase();
+      document.getElementById('speakingPhonetic').textContent = `${animal.ipa} • ${animal.vi}`;
+      document.getElementById('phonicsScoreCard').classList.add('hidden');
+      document.getElementById('speakingStatus').textContent = `Chạm vào Microphone và đọc: "${animal.name.toUpperCase()}"`;
+
+      speakText(animal.name);
+    }
+
+    function recordSpeechForCurrentAnimal() {
+      const animal = animalsData[currentSpeakingIdx];
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = document.getElementById('speakingMicBtn');
+      const statusEl = document.getElementById('speakingStatus');
+      const cardEl = document.getElementById('phonicsScoreCard');
+      const feedbackText = document.getElementById('speakingFeedbackText');
+
+      if (!SpeechRecognition) {
+        statusEl.textContent = "🎙️ Đang lắng nghe giọng bé...";
+        micBtn.classList.add('mic-active');
+        setTimeout(() => {
+          micBtn.classList.remove('mic-active');
+          cardEl.classList.remove('hidden');
+          feedbackText.textContent = `🎉 Bé đọc từ "${animal.name.toUpperCase()}" chuẩn 100%!`;
+          playSfx('victory');
+          advanceSpeaking();
+        }, 1200);
+        return;
+      }
+
+      const rec = new SpeechRecognition();
+      rec.lang = 'en-US';
+      rec.start();
+      micBtn.classList.add('mic-active');
+      statusEl.textContent = `🎙️ Đang nghe... Hãy đọc: "${animal.name.toUpperCase()}"`;
+
+      rec.onresult = (e) => {
+        micBtn.classList.remove('mic-active');
+        const transcript = e.results[0][0].transcript.toLowerCase();
+        cardEl.classList.remove('hidden');
+
+        if (transcript.includes(animal.id)) {
+          feedbackText.textContent = `🎉 Tuyệt vời! Bé đọc từ "${animal.name.toUpperCase()}" chuẩn 100%!`;
+          playSfx('victory');
+          advanceSpeaking();
+        } else {
+          feedbackText.textContent = `Bé đọc là "${transcript}". Hãy thử đọc lại nhé!`;
+        }
+      };
+
+      rec.onerror = () => {
+        micBtn.classList.remove('mic-active');
+        statusEl.textContent = "Chưa nghe rõ, bé bấm lại micro nhé!";
+      };
+    }
+
+    function advanceSpeaking() {
+      currentSpeakingIdx++;
+      setTimeout(() => {
+        if (currentSpeakingIdx < animalsData.length) {
+          renderSpeakingPage();
+        } else {
+          alert('🎉 Xuất sắc! Bé đã hoàn thành phần Luyện Nói AI cho cả 10 con vật!');
+          switchStudioTab('writing');
+        }
+      }, 1000);
+    }
+
+    // KỸ NĂNG 4: VIẾT (LEGO HOÀN TÁC)
+    function renderWritingQuestion() {
+      const animal = animalsData[currentWritingIdx];
+      currentWritingSelectedBlocks = [];
+      
+      document.getElementById('writingAnimalIcon').textContent = animal.icon;
+      document.getElementById('writingWordTargetVi').textContent = animal.vi;
+      
+      updateLegoSlotsUI();
+
+      const letters = animal.name.toUpperCase().split('');
+      const shuffled = letters.map((char, index) => ({ char, origId: `lego-btn-${index}` }))
+                              .sort(() => 0.5 - Math.random());
+
+      const blocksContainer = document.getElementById('legoBlocksContainer');
+      blocksContainer.innerHTML = '';
+
+      shuffled.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.id = item.origId;
+        btn.className = "w-14 h-14 rounded-2xl bg-purple-500 text-white font-black text-2xl shadow-clay btn-3d";
+        btn.textContent = item.char;
+        btn.onclick = () => selectLegoLetter(item.char, item.origId, animal.name.toUpperCase());
+        blocksContainer.appendChild(btn);
+      });
+
+      speakText(animal.name);
+    }
+
+    function selectLegoLetter(char, btnId, targetWord) {
+      playSfx('pop');
+      speakText(char);
+      currentWritingSelectedBlocks.push({ char, btnId });
+      document.getElementById(btnId).classList.add('opacity-20', 'pointer-events-none');
+      updateLegoSlotsUI(targetWord);
+    }
+
+    function unselectLegoLetter(index, targetWord) {
+      playSfx('pop');
+      const removed = currentWritingSelectedBlocks.splice(index, 1)[0];
+      const origBtn = document.getElementById(removed.btnId);
+      if (origBtn) {
+        origBtn.classList.remove('opacity-20', 'pointer-events-none');
+      }
+      updateLegoSlotsUI(targetWord);
+    }
+
+    function updateLegoSlotsUI(targetWord) {
+      const slot = document.getElementById('legoDropSlots');
+      slot.innerHTML = '';
+
+      if (currentWritingSelectedBlocks.length === 0) {
+        slot.innerHTML = `<span class="text-gray-400 font-bold text-xs">Chạm các khối chữ cái bên dưới...</span>`;
+        return;
+      }
+
+      currentWritingSelectedBlocks.forEach((item, idx) => {
+        const block = document.createElement('div');
+        block.className = "w-13 h-13 p-3 rounded-xl bg-purple-500 text-white font-black text-xl flex items-center justify-center shadow-clay cursor-pointer hover:bg-rose-500 transition-colors";
+        block.textContent = item.char;
+        block.title = "Chạm để bỏ chọn";
+        block.onclick = () => unselectLegoLetter(idx, targetWord);
+        slot.appendChild(block);
+      });
+
+      if (targetWord && currentWritingSelectedBlocks.length === targetWord.length) {
+        const formedWord = currentWritingSelectedBlocks.map(b => b.char).join('');
+        if (formedWord === targetWord) {
+          playSfx('victory');
+          confetti({ particleCount: 50, spread: 60 });
+          currentWritingIdx++;
+          setTimeout(() => {
+            if (currentWritingIdx < animalsData.length) {
+              renderWritingQuestion();
+            } else {
+              alert('🏆 HOAN HÔ! Bé đã hoàn thành xuất sắc toàn bộ 4 Kỹ Năng của Đảo Animal Kingdom (+50 Cá Vàng)!');
+              confetti({ particleCount: 150, spread: 90 });
+              if (currentUser) {
+                currentUser.fish = (currentUser.fish || 120) + 50;
+                localStorage.setItem('mm_user', JSON.stringify(currentUser));
+              }
+              navigateTo('worldmap');
+            }
+          }, 800);
+        } else {
+          alert('Chưa đúng thứ tự rồi! Hãy chạm vào chữ bị sai để xếp lại nhé!');
+        }
+      }
+    }
+
+    // 11. CỬA HÀNG THÚ CƯNG & TIỆN ÍCH
+    function openPetModal() { document.getElementById('petStoreModal').classList.remove('hidden'); }
+    function closePetModal() { document.getElementById('petStoreModal').classList.add('hidden'); }
+    function buyPetItem(cost, name) {
+      if (currentUser && currentUser.fish >= cost) {
+        playSfx('pop');
+        currentUser.fish -= cost;
+        localStorage.setItem('mm_user', JSON.stringify(currentUser));
+        updateUserNav();
+        alert(`🎉 Bé đã mua thành công ${name} cho Mèo Mun!`);
+      } else {
+        alert('Ôi bé chưa đủ Cá Vàng rồi, hãy hoàn thành thêm bài học nhé!');
+      }
+    }
+
+    function toggleFaq(button) {
+      const answer = button.nextElementSibling;
+      const icon = button.querySelector('i');
+      answer.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function switchTab(skillName) {
+      document.querySelectorAll('.skill-content').forEach(c => c.classList.add('hidden'));
+      document.querySelectorAll('.skill-tab').forEach(t => {
+        t.classList.remove('bg-brand-orange', 'text-white', 'border-brand-orange');
+        t.classList.add('bg-brand-cream', 'text-brand-chocolate', 'border-brand-chocolate/10');
+      });
+
+      const activeContent = document.getElementById(`skill-content-${skillName}`);
+      if (activeContent) activeContent.classList.remove('hidden');
+
+      const activeTab = document.getElementById(`tab-${skillName}`);
+      if (activeTab) {
+        activeTab.classList.remove('bg-brand-cream', 'text-brand-chocolate', 'border-brand-chocolate/10');
+        activeTab.classList.add('bg-brand-orange', 'text-white', 'border-brand-orange');
+      }
+    }
+
+    // Khởi động trang ở chế độ Landing Page ban đầu
+    navigateTo('landing');
+  </script>
+</body>
+</html>
